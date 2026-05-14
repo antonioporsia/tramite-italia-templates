@@ -75,13 +75,21 @@ body{background:var(--ivory);color:var(--ink);font-family:'Outfit',sans-serif;fo
 .ti{display:flex;flex-direction:column;gap:1px;}
 .ti-label{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);}
 .ti-val{font-size:13px;font-weight:500;color:var(--ink);}
-.ptable{width:100%;border-collapse:collapse;}
-.ptable tr{border-bottom:1px solid var(--cream);}
-.ptable tr:last-child{border-bottom:none;}
-.ptable td{padding:9px 0;font-size:13px;color:var(--ink2);}
-.ptable td:last-child{text-align:right;font-weight:600;font-family:'DM Mono',monospace;font-size:13px;color:var(--ink);white-space:nowrap;}
-.ptable tr.tot td{border-top:2px solid var(--ink);padding-top:11px;font-weight:600;font-size:14px;color:var(--ink);}
-.ptable tr.opt td{color:var(--muted);font-size:12px;}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;background:#fffdf7;border:1px solid #d8cfc0;border-radius:8px;overflow:hidden;margin:8px 0;box-shadow:inset 0 4px 0 #c8a85a;}
+.ptable tr td:first-child{padding:11px 0 11px 22px;}
+.ptable tr td:last-child{padding:11px 22px 11px 0;}
+.ptable tr:first-child td{padding-top:24px;}
+.ptable tr:last-child td{padding-bottom:22px;}
+.ptable td{font-size:13px;color:#3d3830;font-family:'Outfit',sans-serif;border-bottom:1px solid #f0ebe0;}
+.ptable tr:last-child td{border-bottom:none;}
+.ptable td:last-child{text-align:right;font-weight:500;font-family:'DM Mono',monospace;font-size:14px;color:#1a1714;white-space:nowrap;}
+.ptable td:last-child span{color:#8a7f70 !important;}
+.ptable tr.tot td{border-top:1px solid #d8cfc0;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#8a7f70;font-weight:500;padding-top:16px !important;vertical-align:bottom;}
+.ptable tr.tot td:last-child{font-family:'Cormorant Garamond',serif;font-style:normal;font-size:42px;font-weight:500;letter-spacing:-0.01em;text-transform:none;color:#1a1714;line-height:1;}
+.ptable tr.opt td{color:#8a7f70;font-size:12px;font-style:italic;}
+.ptable tr.opt td:last-child{color:#3d3830;font-style:normal;font-family:'DM Mono',monospace;}
+.ptable tr.ext td{color:#7a5c00;font-size:12px;font-family:'Outfit',sans-serif;background:#fff8e8;border-top:1px solid #e8d8a0;}
+.ptable tr.ext td:last-child{color:#1a1714;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;}
 .note{background:#fff8e8;border:1px solid #e8d8a0;border-radius:7px;padding:10px 14px;font-size:12px;color:#7a5c00;margin-top:8px;}
 .pblock{background:var(--ink);color:var(--ivory);border-radius:10px;padding:18px 22px;margin-bottom:10px;}
 .plabel{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:8px;}
@@ -430,7 +438,7 @@ const services = [
         intro:`Gracias por contactar con Tramite Italia. A continuación le enviamos el presupuesto para la solicitud del <strong>CUE (Certificado de Registro de Ciudadano de la Unión)</strong>, también conocido como NIE verde. Para solicitarlo es necesario haber decidido residir en España y estar empadronado.`,
         reqs:[`Estar presente físicamente en España y empadronado`,`Pasaporte o DNI en vigor`,`Empadronamiento en vigor`,`Contrato de trabajo O prueba de medios económicos suficientes`,`Con medios económicos (depósito mín. €7.500): seguro médico privado sin copago`],
         timing:[{label:`Procedimiento`,value:`Cita en Policía`}],
-        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tasa española (obligatoria)`,amount:`+ € 12,00`,note:``,optional:false,total:false}],
+        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tasa española (obligatoria)`,amount:`+ € 12,00`,note:``,optional:false,total:false,extra:true}],
         concept:`CUE \{{COGNOME}}`,
         closing:`También podemos asistirle con la apertura de cuenta bancaria o seguro médico privado si lo necesita.`,
         saludo:`Un cordial saludo,`
@@ -441,7 +449,7 @@ const services = [
         intro:`Thank you for reaching out to Tramite Italia. Please find below our estimate for the <strong>CUE (Certificado de Registro de Ciudadano de la Unión)</strong> — also known as the Green NIE. You must be residing in Spain and registered at your local town hall.`,
         reqs:[`Be physically present in Spain and registered (empadronado)`,`Valid passport or European identity card`,`Volante de Empadronamiento`,`Employment contract OR proof of sufficient financial means`,`If demonstrating financial means (min. €7,500 deposit): private health insurance with no co-payments`],
         timing:[{label:`Process`,value:`Police appointment`}],
-        prices:[{label:`Tramite Italia fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Spanish government tax (obligatory)`,amount:`+ € 12.00`,note:``,optional:false,total:false}],
+        prices:[{label:`Tramite Italia fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Spanish government tax (obligatory)`,amount:`+ € 12.00`,note:``,optional:false,total:false,extra:true}],
         concept:`CUE \{{COGNOME}}`,
         closing:`We can also assist with opening a bank account or private health insurance if needed.`,
         saludo:`Kind regards,`
@@ -452,7 +460,7 @@ const services = [
         intro:`La ringraziamo per aver contattato Tramite Italia. Le inviamo il preventivo per la richiesta del <strong>CUE (Certificato di Iscrizione come Cittadino dell'Unione Europea)</strong>, noto anche come NIE verde. È necessario essere già empadronati in Spagna.`,
         reqs:[`Essere presenti fisicamente in Spagna ed empadronati`,`Passaporto o carta d'identità in corso di validità`,`Empadronamiento in corso di validità`,`Contratto di lavoro OPPURE prova di mezzi economici sufficienti`,`In caso di mezzi economici (deposito min. €7.500): assicurazione sanitaria privata senza ticket`],
         timing:[{label:`Procedura`,value:`Appuntamento in Polizia`}],
-        prices:[{label:`Onorari Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tassa spagnola (obbligatoria)`,amount:`+ € 12,00`,note:``,optional:false,total:false}],
+        prices:[{label:`Onorari Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tassa spagnola (obbligatoria)`,amount:`+ € 12,00`,note:``,optional:false,total:false,extra:true}],
         concept:`CUE \{{COGNOME}}`,
         closing:`Siamo disponibili anche per l'apertura di conto bancario o assicurazione sanitaria privata.`,
         saludo:`Cordiali saluti,`
@@ -468,7 +476,7 @@ const services = [
         intro:`Gracias por contactar con Tramite Italia. Nuestro servicio es <strong>integral</strong>: no se limita a la cita consular, sino que incluye revisión completa de su situación, preparación de documentación y seguimiento hasta resolución. En consulados honorarios, las citas se gestionan a través de estos.`,
         reqs:[`AIRE inscrito en el consulado donde se tramitará el pasaporte`,`Domicilio actualizado en el AIRE`,`Estado civil actualizado (matrimonio, divorcio, hijos menores, etc.)`,`Documento de identidad en vigor + 1 foto 35×45mm (fondo blanco, frontal)`,`Acceso o registro en Prenot@mi`,`Formulario de solicitud (lo facilitamos nosotros)`],
         timing:[{label:`Plazo`,value:`Según el consulado competente`}],
-        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tasa consular (obligatoria, no incluida)`,amount:`+ € 116,20`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,optional:true,total:false}],
+        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tasa consular (obligatoria, no incluida)`,amount:`+ € 116,20`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,extra:true,total:false}],
         concept:`PASS \{{COGNOME}}`,
         closing:`Quedamos a su entera disposición.`,
         saludo:`Un cordial saludo,`
@@ -479,7 +487,7 @@ const services = [
         intro:`Thank you for reaching out to Tramite Italia. Our service is <strong>comprehensive</strong>: it goes well beyond booking a consular appointment. We review your complete situation, prepare all documentation, and follow up until resolution.`,
         reqs:[`AIRE registered at the consulate where the passport will be processed`,`Updated domicile in AIRE`,`Updated civil status (marriage, divorce, minor children, etc.)`,`Valid identity document + 1 photo 35×45mm (white background, front-facing)`,`Prenot@mi account access or registration`,`Application form (we provide this)`],
         timing:[{label:`Processing time`,value:`Depends on the consulate`}],
-        prices:[{label:`Tramite Italia fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Consular fee (obligatory, not included)`,amount:`+ € 116.20`,note:``,optional:true,total:false}],
+        prices:[{label:`Tramite Italia fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Consular fee (obligatory, not included)`,amount:`+ € 116.20`,note:``,extra:true,total:false}],
         concept:`PASS \{{COGNOME}}`,
         closing:`We remain at your complete disposal.`,
         saludo:`Kind regards,`
@@ -490,7 +498,7 @@ const services = [
         intro:`La ringraziamo per aver contattato Tramite Italia. Il nostro servizio è <strong>completo</strong>: non si limita alla gestione dell'appuntamento consolare, ma include la revisione della situazione, la preparazione di tutta la documentazione e il follow-up fino alla risoluzione.`,
         reqs:[`Iscritto all'AIRE nel consolato dove si richiederà il passaporto`,`Domicilio aggiornato nell'AIRE`,`Stato civile aggiornato (matrimonio, divorzio, figli minori, ecc.)`,`Documento d'identità valido + 1 foto 35×45mm (sfondo bianco, frontale)`,`Accesso o registrazione a Prenot@mi`,`Modulo di richiesta (lo forniamo noi)`],
         timing:[{label:`Tempi`,value:`Dipende dal consolato competente`}],
-        prices:[{label:`Onorari Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tassa consolare (obbligatoria, non inclusa)`,amount:`+ € 116,20`,note:``,optional:true,total:false}],
+        prices:[{label:`Onorari Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tassa consolare (obbligatoria, non inclusa)`,amount:`+ € 116,20`,note:``,extra:true,total:false}],
         concept:`PASS \{{COGNOME}}`,
         closing:`Restiamo a disposizione per qualsiasi domanda.`,
         saludo:`Cordiali saluti,`
@@ -506,7 +514,7 @@ const services = [
         intro:`Gracias por contactar con Tramite Italia. Servicio integral: revisión completa, gestión de cita consular y seguimiento hasta resolución.`,
         reqs:[`AIRE inscrito en el consulado competente`,`Domicilio y estado civil actualizados`,`Codice Fiscale italiano`,`Documento de identidad en vigor + 3 fotos 35×45mm`,`Acceso Prenot@mi + Empadronamiento + NIE verde`,`Formulario (lo facilitamos nosotros)`],
         timing:[{label:`Plazo`,value:`Según el consulado`}],
-        prices:[{label:`Pasaporte — honorarios`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Pasaporte — tasa consular (no incluida)`,amount:`+ € 116,20`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,optional:true,total:false},{label:`Carta d'Identità — honorarios`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Carta d'Identità — tasa administrativa (no incluida)`,amount:`+ € 21,95`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,optional:true,total:false}],
+        prices:[{label:`Pasaporte — honorarios`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Pasaporte — tasa consular (no incluida)`,amount:`+ € 116,20`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,extra:true,total:false},{label:`Carta d'Identità — honorarios`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Carta d'Identità — tasa administrativa (no incluida)`,amount:`+ € 21,95`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,extra:true,total:false}],
         concept:`PASS Y CIE \{{COGNOME}}`,
         closing:`Quedamos a su entera disposición.`,
         saludo:`Un cordial saludo,`
@@ -517,7 +525,7 @@ const services = [
         intro:`Thank you for reaching out to Tramite Italia. Our comprehensive service covers your full situation review, document preparation, and follow-up for both the passport and identity card.`,
         reqs:[`AIRE registered at the relevant consulate`,`Updated domicile and civil status in AIRE`,`Italian Codice Fiscale`,`Valid identity document + 3 photos 35×45mm`,`Prenot@mi access + Empadronamiento + Green NIE`,`Application form (we provide this)`],
         timing:[{label:`Processing`,value:`Depends on the consulate`}],
-        prices:[{label:`Passport — fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Passport — consular fee (not included)`,amount:`+ € 116.20`,note:`Paid directly to the consulate — not included in our fees`,optional:true,total:false},{label:`Carta d'Identità — fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Carta d'Identità — admin fee (not included)`,amount:`+ € 21.95`,note:`Paid directly to the consulate — not included in our fees`,optional:true,total:false}],
+        prices:[{label:`Passport — fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Passport — consular fee (not included)`,amount:`+ € 116.20`,note:`Paid directly to the consulate — not included in our fees`,extra:true,total:false},{label:`Carta d'Identità — fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Carta d'Identità — admin fee (not included)`,amount:`+ € 21.95`,note:`Paid directly to the consulate — not included in our fees`,extra:true,total:false}],
         concept:`PASS Y CIE \{{COGNOME}}`,
         closing:`We remain at your complete disposal.`,
         saludo:`Kind regards,`
@@ -528,7 +536,7 @@ const services = [
         intro:`La ringraziamo per aver contattato Tramite Italia. Il servizio è completo: revisione della situazione, preparazione documenti e follow-up fino alla risoluzione per entrambi i documenti.`,
         reqs:[`Iscritto all'AIRE nel consolato competente`,`Domicilio e stato civile aggiornati nell'AIRE`,`Codice Fiscale italiano`,`Documento d'identità valido + 3 foto 35×45mm`,`Accesso Prenot@mi + Empadronamiento + NIE verde`,`Modulo di richiesta (lo forniamo noi)`],
         timing:[{label:`Tempi`,value:`Dipende dal consolato`}],
-        prices:[{label:`Passaporto — onorari`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Passaporto — tassa consolare (non inclusa)`,amount:`+ € 116,20`,note:`Da versare direttamente al consolato — non inclusa nei nostri onorari`,optional:true,total:false},{label:`Carta d'identità — onorari`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Carta d'identità — tassa amm.va (non inclusa)`,amount:`+ € 21,95`,note:`Da versare direttamente al consolato — non inclusa nei nostri onorari`,optional:true,total:false}],
+        prices:[{label:`Passaporto — onorari`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Passaporto — tassa consolare (non inclusa)`,amount:`+ € 116,20`,note:`Da versare direttamente al consolato — non inclusa nei nostri onorari`,extra:true,total:false},{label:`Carta d'identità — onorari`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Carta d'identità — tassa amm.va (non inclusa)`,amount:`+ € 21,95`,note:`Da versare direttamente al consolato — non inclusa nei nostri onorari`,extra:true,total:false}],
         concept:`PASS E CIE \{{COGNOME}}`,
         closing:`Restiamo a disposizione per qualsiasi domanda.`,
         saludo:`Cordiali saluti,`
@@ -544,7 +552,7 @@ const services = [
         intro:`Gracias por contactar con Tramite Italia. A continuación le enviamos el presupuesto para la <strong>Carta d'Identità Electrónica italiana</strong>.`,
         reqs:[`Estar inscrito en el AIRE en el consulado donde se tramitará`,`Domicilio y estado civil actualizados`,`Documento de identidad en vigor`,`Acceso o registro en Prenot@mi`,`Empadronamiento en vigor`,`NIE verde`],
         timing:[{label:`Plazo`,value:`Según el consulado`}],
-        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tasa administrativa (obligatoria, no incluida)`,amount:`+ € 21,95`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,optional:true,total:false}],
+        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tasa administrativa (obligatoria, no incluida)`,amount:`+ € 21,95`,note:`Se abona directamente al consulado — no incluida en nuestros honorarios`,extra:true,total:false}],
         concept:`CIE \{{COGNOME}}`,
         closing:`Quedamos a su entera disposición.`,
         saludo:`Un cordial saludo,`
@@ -555,7 +563,7 @@ const services = [
         intro:`Thank you for reaching out to Tramite Italia. Please find below our quote for the <strong>Italian Electronic Identity Card</strong> (Carta d'Identità Elettronica).`,
         reqs:[`AIRE registered at the consulate where the card will be processed`,`Updated domicile and civil status`,`Valid identity document`,`Prenot@mi account access or registration`,`Current empadronamiento`,`Green NIE`],
         timing:[{label:`Processing`,value:`Depends on the consulate`}],
-        prices:[{label:`Tramite Italia fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Administrative fee (obligatory, not included)`,amount:`+ € 21.95`,note:`Paid directly to the consulate — not included in our fees`,optional:true,total:false}],
+        prices:[{label:`Tramite Italia fees`,amount:`€ 181.50`,note:`(€150 + VAT)`,optional:false,total:false},{label:`Administrative fee (obligatory, not included)`,amount:`+ € 21.95`,note:`Paid directly to the consulate — not included in our fees`,extra:true,total:false}],
         concept:`CIE \{{COGNOME}}`,
         closing:`We remain at your complete disposal.`,
         saludo:`Kind regards,`
@@ -566,7 +574,7 @@ const services = [
         intro:`La ringraziamo per aver contattato Tramite Italia. Le inviamo il preventivo per la <strong>Carta d'Identità Elettronica italiana</strong>.`,
         reqs:[`Iscritto all'AIRE nel consolato dove si richiederà la carta`,`Domicilio e stato civile aggiornati`,`Documento d'identità valido`,`Accesso o registrazione a Prenot@mi`,`Empadronamiento in corso di validità`,`NIE verde`],
         timing:[{label:`Tempi`,value:`Dipende dal consolato`}],
-        prices:[{label:`Onorari Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tassa amministrativa (obbligatoria, non inclusa)`,amount:`+ € 21,95`,note:`Da versare direttamente al consolato — non inclusa nei nostri onorari`,optional:true,total:false}],
+        prices:[{label:`Onorari Tramite Italia`,amount:`€ 181,50`,note:`(€150 + IVA)`,optional:false,total:false},{label:`Tassa amministrativa (obbligatoria, non inclusa)`,amount:`+ € 21,95`,note:`Da versare direttamente al consolato — non inclusa nei nostri onorari`,extra:true,total:false}],
         concept:`CIE \{{COGNOME}}`,
         closing:`Restiamo a disposizione per qualsiasi domanda.`,
         saludo:`Cordiali saluti,`
@@ -848,7 +856,7 @@ const services = [
         intro:`Gracias por contactar con Tramite Italia. A continuación le enviamos el presupuesto para el <strong>certificado negativo de ciudadanía italiana</strong> para solicitar la nacionalidad española por simple presunción.`,
         reqs:[`Un progenitor es ciudadano italiano y el hijo/a no tiene derecho a la ciudadanía italiana por nacimiento`,`Documentación del menor y del progenitor italiano`],
         timing:[{label:`Plazo habitual`,value:`~60 días`}],
-        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 242,00`,note:`(€200 + IVA)`,optional:false,total:false},{label:`Tasa consular (obligatoria, se abona directamente al consulado — no incluida)`,amount:`€ 66,00`,note:``,optional:true,total:false},{label:`Total estimado`,amount:`€ 308,00`,note:``,optional:false,total:true}],
+        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 242,00`,note:`(€200 + IVA)`,optional:false,total:false},{label:`Tasa consular (obligatoria, se abona directamente al consulado — no incluida)`,amount:`€ 66,00`,note:``,extra:true,total:false},{label:`Total estimado`,amount:`€ 308,00`,note:``,optional:false,total:true}],
         concept:`NO CIUDADANÍA MENOR \{{COGNOME}}`,
         closing:`Quedamos a su entera disposición.`,
         saludo:`Un cordial saludo,`
@@ -859,7 +867,7 @@ const services = [
         intro:`Thank you for reaching out to Tramite Italia. Please find below our quote for the <strong>negative Italian citizenship certificate</strong> for minors applying for Spanish nationality.`,
         reqs:[`One parent is an Italian citizen and the child does not have the right to Italian citizenship by birth`,`Documentation of the minor and the Italian parent`],
         timing:[{label:`Usual processing`,value:`~60 days`}],
-        prices:[{label:`Tramite Italia fees`,amount:`€ 242.00`,note:`(€200 + VAT)`,optional:false,total:false},{label:`Consular fee (obligatory, paid directly to the consulate — not included in our fees)`,amount:`€ 66.00`,note:``,optional:true,total:false},{label:`Estimated total`,amount:`€ 308.00`,note:``,optional:false,total:true}],
+        prices:[{label:`Tramite Italia fees`,amount:`€ 242.00`,note:`(€200 + VAT)`,optional:false,total:false},{label:`Consular fee (obligatory, paid directly to the consulate — not included in our fees)`,amount:`€ 66.00`,note:``,extra:true,total:false},{label:`Estimated total`,amount:`€ 308.00`,note:``,optional:false,total:true}],
         concept:`NO CIUDADANÍA MENOR \{{COGNOME}}`,
         closing:`We remain at your complete disposal.`,
         saludo:`Kind regards,`
@@ -870,7 +878,7 @@ const services = [
         intro:`La ringraziamo per aver contattato Tramite Italia. Le inviamo il preventivo per il <strong>certificato negativo di cittadinanza italiana</strong> per i minori che richiedono la nazionalità spagnola per semplice presunzione.`,
         reqs:[`Un genitore è cittadino italiano e il figlio/a non ha diritto alla cittadinanza italiana per nascita`,`Documentazione del minore e del genitore italiano`],
         timing:[{label:`Tempi abituali`,value:`~60 giorni`}],
-        prices:[{label:`Onorari Tramite Italia`,amount:`€ 242,00`,note:`(€200 + IVA)`,optional:false,total:false},{label:`Tassa consolare (obbligatoria, da versare direttamente al consolato — non inclusa)`,amount:`€ 66,00`,note:``,optional:true,total:false},{label:`Totale stimato`,amount:`€ 308,00`,note:``,optional:false,total:true}],
+        prices:[{label:`Onorari Tramite Italia`,amount:`€ 242,00`,note:`(€200 + IVA)`,optional:false,total:false},{label:`Tassa consolare (obbligatoria, da versare direttamente al consolato — non inclusa)`,amount:`€ 66,00`,note:``,extra:true,total:false},{label:`Totale stimato`,amount:`€ 308,00`,note:``,optional:false,total:true}],
         concept:`NO CITTAD MINORE \{{COGNOME}}`,
         closing:`Restiamo a disposizione per qualsiasi domanda.`,
         saludo:`Cordiali saluti,`
@@ -1076,7 +1084,7 @@ const services = [
         intro:`Gracias por contactar con Tramite Italia. A continuación le enviamos el presupuesto para la solicitud del <strong>certificado de últimas voluntades italiano</strong>. Por favor indíquenos si necesita copia en formato digital u original en papel.`,
         reqs:[`Copia del pasaporte del solicitante + nombre completo y copia del pasaporte del fallecido`,`Dirección de residencia del solicitante y del fallecido`,`Formulario (lo facilitamos)`,`Certificado de defunción (si es en España: modelo plurilingüe)`,`Firma de poder específico para tramitar el certificado`],
         timing:[{label:`Plazo`,value:`~90 días desde el envío`}],
-        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 465,85`,note:`(€385 + IVA)`,optional:false,total:false},{label:`Tasas administrativas (incluidas — las gestionamos nosotros)`,amount:`+ € 45,00`,note:``,optional:false,total:false},{label:`Total estimado`,amount:`€ 510,85`,note:``,optional:false,total:true}],
+        prices:[{label:`Honorarios Tramite Italia`,amount:`€ 465,85`,note:`(€385 + IVA)`,optional:false,total:false},{label:`Tasas administrativas (incluidas — las gestionamos nosotros)`,amount:`+ € 45,00`,note:``,optional:false,total:false,extra:true},{label:`Total estimado`,amount:`€ 510,85`,note:``,optional:false,total:true}],
         concept:`CERT. VOL \{{COGNOME}}`,
         closing:`Quedamos a su entera disposición.`,
         saludo:`Un cordial saludo,`
@@ -1087,7 +1095,7 @@ const services = [
         intro:`Thank you for reaching out to Tramite Italia. Please find below our quote for the <strong>Italian last will certificate</strong>. Please let us know whether you need a digital copy or the original paper document.`,
         reqs:[`Applicant's passport copy + full name and passport copy of the deceased`,`Address of both the applicant and the deceased`,`Form (we provide this)`,`Death certificate (if in Spain: plurilingual model)`,`Signature of a specific power of attorney to process the certificate`],
         timing:[{label:`Processing`,value:`~90 days from submission`}],
-        prices:[{label:`Tramite Italia fees`,amount:`€ 465.85`,note:`(€385 + VAT)`,optional:false,total:false},{label:`Administrative fees (included — managed by us on your behalf)`,amount:`+ € 45.00`,note:``,optional:false,total:false},{label:`Estimated total`,amount:`€ 510.85`,note:``,optional:false,total:true}],
+        prices:[{label:`Tramite Italia fees`,amount:`€ 465.85`,note:`(€385 + VAT)`,optional:false,total:false},{label:`Administrative fees (included — managed by us on your behalf)`,amount:`+ € 45.00`,note:``,optional:false,total:false,extra:true},{label:`Estimated total`,amount:`€ 510.85`,note:``,optional:false,total:true}],
         concept:`CERT. VOL \{{COGNOME}}`,
         closing:`We remain at your complete disposal.`,
         saludo:`Kind regards,`
@@ -1098,7 +1106,7 @@ const services = [
         intro:`La ringraziamo per aver contattato Tramite Italia. Le inviamo il preventivo per la richiesta del <strong>certificato delle ultime volontà italiano</strong>. La preghiamo di indicarci se ha bisogno di una copia digitale o dell'originale cartaceo.`,
         reqs:[`Copia del passaporto del richiedente + nome completo e copia del passaporto del defunto`,`Indirizzo di residenza del richiedente e del defunto`,`Modulo (lo forniamo noi)`,`Certificato di morte (se in Spagna: modello plurilingue)`,`Firma di delega specifica per la gestione della pratica`],
         timing:[{label:`Tempi`,value:`~90 giorni dall'invio`}],
-        prices:[{label:`Onorari Tramite Italia`,amount:`€ 465,85`,note:`(€385 + IVA)`,optional:false,total:false},{label:`Tasse amministrative (incluse — le gestiamo noi per conto del cliente)`,amount:`+ € 45,00`,note:``,optional:false,total:false},{label:`Totale stimato`,amount:`€ 510,85`,note:``,optional:false,total:true}],
+        prices:[{label:`Onorari Tramite Italia`,amount:`€ 465,85`,note:`(€385 + IVA)`,optional:false,total:false},{label:`Tasse amministrative (incluse — le gestiamo noi per conto del cliente)`,amount:`+ € 45,00`,note:``,optional:false,total:false,extra:true},{label:`Totale stimato`,amount:`€ 510,85`,note:``,optional:false,total:true}],
         concept:`CERT. ULT. VOL \{{COGNOME}}`,
         closing:`Restiamo a disposizione per qualsiasi domanda.`,
         saludo:`Cordiali saluti,`
@@ -1163,7 +1171,7 @@ const services = [
         timing:[{label:`Plazo estimado`,value:`Mínimo 24 meses desde la presentación`}],
         prices:[
           {label:`Honorarios Tramite Italia`,amount:`€ 968,00`,note:`(€800 + IVA)`,optional:false,total:false},
-          {label:`Impuesto Ministerio del Interior italiano (obligatorio, no incluido)`,amount:`+ € 250,00`,note:`Se abona directamente al Ministerio`,optional:true,total:false}
+          {label:`Impuesto Ministerio del Interior italiano (obligatorio, no incluido)`,amount:`+ € 250,00`,note:`Se abona directamente al Ministerio`,extra:true,total:false}
         ],
         concept:`CIUDADANIA MAT \{{COGNOME}}`,
         closing:`Quedamos a su entera disposición para cualquier duda o consulta.`,
@@ -1187,7 +1195,7 @@ const services = [
         timing:[{label:`Processing time`,value:`Minimum 24 months from submission`}],
         prices:[
           {label:`Tramite Italia fees`,amount:`€ 968.00`,note:`(€800 + VAT)`,optional:false,total:false},
-          {label:`Italian Ministry of the Interior tax (obligatory, not included)`,amount:`+ € 250.00`,note:`Paid directly to the Ministry`,optional:true,total:false}
+          {label:`Italian Ministry of the Interior tax (obligatory, not included)`,amount:`+ € 250.00`,note:`Paid directly to the Ministry`,extra:true,total:false}
         ],
         concept:`CIUDADANIA MAT \{{COGNOME}}`,
         closing:`We remain at your complete disposal for any questions or further information.`,
@@ -1211,7 +1219,7 @@ const services = [
         timing:[{label:`Tempi stimati`,value:`Minimo 24 mesi dalla presentazione`}],
         prices:[
           {label:`Onorari Tramite Italia`,amount:`€ 968,00`,note:`(€800 + IVA)`,optional:false,total:false},
-          {label:`Imposta Ministero dell'Interno italiano (obbligatoria, non inclusa)`,amount:`+ € 250,00`,note:`Da versare direttamente al Ministero`,optional:true,total:false}
+          {label:`Imposta Ministero dell'Interno italiano (obbligatoria, non inclusa)`,amount:`+ € 250,00`,note:`Da versare direttamente al Ministero`,extra:true,total:false}
         ],
         concept:`CITTAD MAT \{{COGNOME}}`,
         closing:`Restiamo a disposizione per qualsiasi domanda o chiarimento.`,
@@ -1352,7 +1360,12 @@ function renderTemplate(id, lang){
 
   const reqHtml = v.reqs.map(r => `<li>${r}</li>`).join('');
   const timingHtml = v.timing.map(t => `<div class="ti"><span class="ti-label">${t.label}</span><span class="ti-val">${t.value}</span></div>`).join('');
-  const priceHtml = v.prices.map(p => `<tr class="${p.total?'tot':''} ${p.optional?'opt':''}"><td>${p.label}</td><td>${p.amount} <span style="font-size:10px;color:var(--muted);font-weight:400">${p.note}</span></td></tr>`).join('');
+  const primary = v.prices.filter(p => !p.optional && !p.extra);
+  const priceHtml = v.prices.map(p => {
+    const isTot = p.total || (primary.length === 1 && !p.optional && !p.extra);
+    const cls = [isTot?'tot':'', p.optional?'opt':'', p.extra?'ext':''].filter(Boolean).join(' ');
+    return `<tr class="${cls}"><td>${p.label}</td><td>${p.amount} <span style="font-size:10px;color:var(--muted);font-weight:400">${p.note}</span></td></tr>`;
+  }).join('');
   const hasOpt = v.prices.some(p=>p.optional);
 
   const tabHtml = ['es','en','it'].map(l => `<div class="ltab ${l===lang?'active':''}" onclick="setLang('${l}')""><span class="flag">${flags[l]}</span><span class="lang-name">${langNames[l]}</span></div>`).join('');
